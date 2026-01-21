@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   ACCESSIMIND AI - Enterprise Design System
+   Tailwind CSS v4 + Custom Properties
+   ═══════════════════════════════════════════════════════════ */
+
+@theme {
+    /* Primary Colors - Indigo */
+    --color-primary-50: #eef2ff;
+    --color-primary-100: #e0e7ff;
+    --color-primary-200: #c7d2fe;
+    --color-primary-300: #a5b4fc;
+    --color-primary-400: #818cf8;
+    --color-primary-500: #6366f1;
+    --color-primary-600: #4f46e5;
+    --color-primary-700: #4338ca;
+    --color-primary-800: #3730a3;
+    --color-primary-900: #312e81;
+
+    /* Dark Theme */
+    --color-dark-50: #f8fafc;
+    --color-dark-100: #f1f5f9;
+    --color-dark-200: #e2e8f0;
+    --color-dark-300: #cbd5e1;
+    --color-dark-400: #94a3b8;
+    --color-dark-500: #64748b;
+    --color-dark-600: #475569;
+    --color-dark-700: #334155;
+    --color-dark-800: #1e293b;
+    --color-dark-900: #0f172a;
+    --color-dark-950: #020617;
+
+    /* Status Colors */
+    --color-success: #22c55e;
+    --color-warning: #f59e0b;
+    --color-error: #ef4444;
+    --color-info: #3b82f6;
+
+    /* Score Colors */
+    --color-score-excellent: #22c55e;
+    --color-score-good: #84cc16;
+    --color-score-moderate: #f59e0b;
+    --color-score-poor: #f97316;
+    --color-score-critical: #ef4444;
+
+    /* Fonts */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════════════════════════════════ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: linear-gradient(180deg, #0a0a0f 0%, #12121a 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ACCESSIBILITY - WCAG 2.4.7 Focus Visible
+   ═══════════════════════════════════════════════════════════ */
+
+:focus-visible {
+    outline: 2px solid var(--color-primary-400);
+    outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SKIP LINK - WCAG 2.4.1
+   ═══════════════════════════════════════════════════════════ */
+
+.skip-link {
+    @apply absolute -top-full left-4 z-[9999] px-6 py-3 bg-primary-600 text-white font-semibold rounded-lg shadow-lg transition-all;
+}
+
+.skip-link:focus {
+    @apply top-4;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SCREEN READER ONLY
+   ═══════════════════════════════════════════════════════════ */
+
+.sr-only {
+    @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+    clip: rect(0, 0, 0, 0);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   REDUCED MOTION - WCAG 2.3.3
+   ═══════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HIGH CONTRAST MODE - WCAG 1.4.11
+   ═══════════════════════════════════════════════════════════ */
+
+@media (prefers-contrast: more) {
+    :root {
+        --color-dark-400: #e2e8f0;
+        --color-dark-500: #f1f5f9;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.3s ease-out;
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 2s infinite;
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GLASS MORPHISM
+   ═══════════════════════════════════════════════════════════ */
+
+.glass {
+    @apply bg-dark-900/80 backdrop-blur-xl border border-white/10 rounded-2xl;
+}
+
+.glass-sm {
+    @apply bg-dark-900/60 backdrop-blur-md border border-white/5 rounded-xl;
+}

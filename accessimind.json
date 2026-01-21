@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "createdAt": "2026-01-14T14:38:12.803Z",
+  "lastModified": "2026-01-14T14:38:12.803Z",
+  "wizard": {
+    "completed": false,
+    "steps": {
+      "provider": {
+        "completed": false
+      },
+      "model": {
+        "completed": false
+      },
+      "apiKey": {
+        "completed": false,
+        "hasValue": false
+      },
+      "wcagLevel": {
+        "completed": false
+      },
+      "language": {
+        "completed": false
+      },
+      "jiraConfig": {
+        "completed": false
+      }
+    }
+  },
+  "settings": {
+    "ai": {
+      "apiKeyConfigured": false
+    },
+    "aiModels": {},
+    "language": "auto",
+    "wcagLevel": "AA",
+    "autoApply": false,
+    "includeComments": true,
+    "enableStatistics": true,
+    "responseDetail": "summary",
+    "interfacePreferences": {
+      "theme": "auto",
+      "compactMode": false,
+      "showAdvancedOptions": false
+    },
+    "shortcuts": {
+      "analyzeOpenCode": "ctrl+alt+w",
+      "analyzeSelectedCode": "ctrl+alt+shift+w",
+      "showInterface": "ctrl+alt+u"
+    }
+  },
+  "statistics": {
+    "enabled": true,
+    "sessionCount": 0,
+    "totalAnalyses": 0,
+    "totalImprovements": 0
+  },
+  "metadata": {
+    "extensionVersion": "1.1.1",
+    "vscodeVersion": "1.107.1",
+    "platform": "win32",
+    "workspaceId": "file:///c%3A/Users/sarpe/workspace/accessimind-ai-wcag-analist-agent"
+  }
+}
